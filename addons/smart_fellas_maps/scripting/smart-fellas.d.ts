@@ -110,16 +110,26 @@ interface TeamSpec {
   startLine?: string;
 }
 /**
- * An ability a game mode gives one of its own teams (game.registerAbility). The game shows it on
- * the HUD of that team's players with its key, its name and its cooldown, and aims it for them: it
- * goes off only when someone they can see (not hidden, behind rock or in ink) is near the middle
- * of their screen and within `range`.
+ * An ability a game mode gives one of its own teams, or the octopuses (game.registerAbility). The
+ * game shows it on the HUD of that team's players with its key, its name and its cooldown.
+ *
+ * On a team the mode added, the game aims it for them: it goes off only when someone they can see
+ * (not hidden, behind rock or in ink) is near the middle of their screen and within `range`.
+ *
+ * The octopuses' one ability (new in 1.12.0) is a jet of plain water from the siphon, on a key of
+ * its own (slot 3, the Squirt key, B unless the player changes it). It goes off wherever they aim,
+ * whether anyone is there or not: everyone sees and hears the jet, out to `range` metres or the first
+ * rock or player's body in its way. game.onAbility hears who it met, or null. It costs `energy`, and
+ * like ink it does nothing out of the water.
  */
 interface AbilitySpec {
-  /** The team whose players have it: one the mode added with game.registerTeam. */
+  /** The team whose players have it: one the mode added with game.registerTeam, or "octopus". */
   team: Team;
-  /** Which of the team's two ability keys it is on: 1 is the player's Dash key, 2 their Ink key. */
-  slot: 1 | 2;
+  /**
+   * Which key it is on: on a team the mode added, 1 is the player's Dash key and 2 their Ink key;
+   * the octopuses' is 3, the Squirt key.
+   */
+  slot: 1 | 2 | 3;
   /** What players read under its button, 1 to 16 characters. */
   name: string;
   /** Seconds from one use to the next, up to 600 (at least a quarter of a second). */
@@ -129,19 +139,28 @@ interface AbilitySpec {
   /**
    * If given, the user's creature darts straight at whoever it was aimed at: at `speed` (1 to 40
    * metres a second) for at most `metres` (1 to 60). Rock stops it. game.onAbilityLand hears it
-   * get there.
+   * get there. Not for the octopuses'.
    */
   lunge?: { speed: number; metres: number };
+  /** The octopuses' only: the energy each use costs, 0 to 50 (0 if left out). New in 1.12.0. */
+  energy?: number;
 }
 
 /** A tool a diver may carry (game.loadout). */
 type Tool = "spear" | "net" | "sensor" | "torch";
 
 /**
- * Something a player does that a script may switch off for them alone, with player.allow(): an
- * octopus's dash, ink, grab and smell, and a diver's gun ("shoot", whichever gun they carry).
+ * A tool a diver may pick for their tool key as a hunt starts (game.toolPicks): motion sensors,
+ * the trap, or the hand net. New in 1.12.0.
  */
-type Skill = "dash" | "ink" | "grab" | "smell" | "shoot";
+type ToolPick = "sensor" | "trap" | "handNet";
+
+/**
+ * Something a player does that a script may switch off for them alone, with player.allow(): an
+ * octopus's dash, ink, grab and smell, a diver's gun ("shoot", whichever gun they carry), and an
+ * octopus's ability a mode gave it ("squirt", new in 1.12.0).
+ */
+type Skill = "dash" | "ink" | "grab" | "smell" | "shoot" | "squirt";
 
 /**
  * How well a bot plays, the same choices as the lobby's bot skill (player.setBotLevel). New in 1.7.0.
@@ -423,6 +442,13 @@ interface Player {
    * comes back: 0 to 80 characters, "" to clear it. It is on screen, not in chat (for game modes).
    */
   setLine(text: string): void;
+  /**
+   * Their octopus flashes white for `seconds` (0.1 to 5), the way a startled octopus blanches: on
+   * every player's screen, divers' too. It snaps pale at once and its own colours seep back over the
+   * last half second; its pose and camouflage stay as they were. Nothing happens unless they are an
+   * octopus in the water (for game modes). New in 1.12.0.
+   */
+  blanch(seconds: number): void;
 
   /**
    * Their speed as a share of normal: 1 is normal, 0 held still; null once gone. On the host it is
@@ -665,8 +691,12 @@ interface Game {
    * shared pings, team chat or diver radio, every diver may hurt every other whatever the lobby's
    * friendly fire says, and diver bots fight rival divers as well as hunting octopuses (for game
    * modes).
+   *
+   * With `team` (new in 1.12.0), only that team's players play for themselves, and the other teams
+   * stay teams: game.freeForAll(true, "octopus") has every octopus a rival of every other, with no
+   * names over other octopuses' heads, while the divers hunt together as usual.
    */
-  freeForAll(on: boolean): void;
+  freeForAll(on: boolean, team?: Team): void;
   /**
    * What divers carry, from "spear" (the spear gun), "net" (the net gun), "sensor" (motion sensors)
    * and "torch" (the lamp), each once, with at least one gun. With one gun only, divers get that gun
@@ -674,6 +704,14 @@ interface Game {
    * on their screen. Until a script calls it, divers carry everything (for game modes).
    */
   loadout(team: "diver", ...tools: Tool[]): void;
+  /**
+   * Which tools divers may pick for their tool key as each hunt starts, from "sensor" (motion
+   * sensors), "trap" and "handNet", each once, at least one. A diver whose last pick isn't among
+   * them gets the first that is. The picks come with "sensor" in game.loadout: a loadout without it
+   * has no tool key at all. Until a script calls it, divers may pick all three (for game modes). New
+   * in 1.12.0.
+   */
+  toolPicks(...picks: ToolPick[]): void;
   /**
    * How many motion sensors a diver may have out at once: 1 to 8. Placing one more takes away that
    * diver's oldest. `who` is "divers" for every diver (if left out), or "turned" for divers who were
@@ -872,9 +910,10 @@ interface Game {
   onKilled(handler: (player: Player, by: Player | null) => void): void;
   /**
    * Calls `handler` when a player uses one of the mode's abilities (game.registerAbility), with its
-   * id and who it was aimed at. Its cooldown has started; a lunge, if it has one, is on its way.
+   * id and who it was aimed at. Its cooldown has started; a lunge, if it has one, is on its way. An
+   * octopus's jet gives who it met first, an octopus or a diver, or null if it met nobody (1.12.0).
    */
-  onAbility(handler: (player: Player, ability: string, target: Player) => void): void;
+  onAbility(handler: (player: Player, ability: string, target: Player | null) => void): void;
   /** Calls `handler` when an ability's lunge reaches who it was aimed at. */
   onAbilityLand(handler: (player: Player, ability: string, target: Player) => void): void;
   /**
