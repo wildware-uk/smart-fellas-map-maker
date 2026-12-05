@@ -790,6 +790,14 @@ interface Game {
   /** Holds the round's clock still, or lets it run again (for game modes). */
   holdClock(held: boolean): void;
   /**
+   * Gives the round's clock its final look, for a last stand: the clock turns red and beats once a
+   * second on every player's screen, with a short warning sound as it starts, and no "one minute
+   * left" warning while it shows. `false` gives the plain clock back. Only while a round is played;
+   * each round starts plain. It changes only the look: set the time with `setTimeLeft` (for game
+   * modes).
+   */
+  finalClock(on: boolean): void;
+  /**
    * Names the live scoreboard's columns, up to 6 of 1 to 16 characters, each once, shown beside each
    * player's name and score during the round and on the results. None hides it (for game modes).
    * Every person is listed; a bot only once the match's scripts give it a score or a cell
