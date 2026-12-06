@@ -151,9 +151,9 @@ type Tool = "spear" | "net" | "sensor" | "torch";
 
 /**
  * A tool a diver may pick for their tool key as a hunt starts (game.toolPicks): motion sensors,
- * the trap, or the hand net. New in 1.12.0.
+ * the trap, the hand net or the food radar. New in 1.12.0; "radar" new in 1.14.0.
  */
-type ToolPick = "sensor" | "trap" | "handNet";
+type ToolPick = "sensor" | "trap" | "handNet" | "radar";
 
 /**
  * Something a player does that a script may switch off for them alone, with player.allow(): an
@@ -706,10 +706,10 @@ interface Game {
   loadout(team: "diver", ...tools: Tool[]): void;
   /**
    * Which tools divers may pick for their tool key as each hunt starts, from "sensor" (motion
-   * sensors), "trap" and "handNet", each once, at least one. A diver whose last pick isn't among
-   * them gets the first that is. The picks come with "sensor" in game.loadout: a loadout without it
-   * has no tool key at all. Until a script calls it, divers may pick all three (for game modes). New
-   * in 1.12.0.
+   * sensors), "trap", "handNet" and "radar" (the food radar: a pulse that shows where food is), each
+   * once, at least one. A diver whose last pick isn't among them gets the first that is. The picks
+   * come with "sensor" in game.loadout: a loadout without it has no tool key at all. Until a script
+   * calls it, divers may pick all four. New in 1.12.0; "radar" new in 1.14.0.
    */
   toolPicks(...picks: ToolPick[]): void;
   /**
