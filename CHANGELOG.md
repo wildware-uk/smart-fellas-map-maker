@@ -2,6 +2,10 @@
 
 What changed in each version of the Smart Fellas map maker. A version is the date it was made, then a short code for the exact build, like `2026.11.06-1a2b3c4`. The **Map** panel in Godot shows yours.
 
+## 2026.12.07-f2b634e
+
+- Small fixes and tidying.
+
 ## 2026.12.06-9a4f847
 
 - Small fixes and tidying.
