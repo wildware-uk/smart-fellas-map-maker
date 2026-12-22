@@ -16,9 +16,8 @@ It's a Godot project with our add-on already switched on. The add-on gives Godot
    The first time it opens, Godot takes a minute or two to read in the pieces.
 4. Open `maps/bare_sand.tscn`, or press **Make a new bare map** in the **Paint** panel.
 5. Press **Populate** in the **Map** panel, then **Test Map** above the 3D view to swim in it.
-   Test Map needs Smart Fellas installed through Steam. The game isn't out yet, so for now only
-   playtesters have it. You can still build a map without it. To try yours in the game, join the
-   [Smart Fellas Discord](https://discord.gg/TWsP93NA62) and ask to join the playtests.
+   Test Map needs the full game, installed through Steam. It isn't out yet, but you can build your
+   map now. For help, come to the [Smart Fellas Discord](https://discord.gg/TWsP93NA62).
 
 **The play area** is the blue box in the 3D view: where players can swim, spawn and eat. Press **Fit to map** in the **Map** panel to fit it round your spawns and food, or select **PlayArea** and drag the dots on its faces. Scenery can go anywhere, inside the box or far outside it.
 
@@ -26,7 +25,7 @@ It's a Godot project with our add-on already switched on. The add-on gives Godot
 
 **Scripts and game modes:** a map's scripts make it do things its pieces can't, such as a lever that opens a door, and a game mode sets a match's rules. Both are written in TypeScript. The scripting API, its examples and a guide to every part are in [smart-fellas-modding](https://github.com/wildware-uk/smart-fellas-modding) and [its wiki](https://github.com/wildware-uk/smart-fellas-modding/wiki). The add-on's `addons/smart_fellas_maps/scripting` folder is a copy of that repository's types, examples and mode template.
 
-**Octopus poses** of your own: in the **Poses** panel, press **Add: Octopus pose**, click where it goes, and shape it with the dials or by dragging its arms' tips. Then select a piece and tick the pose under **Octopus poses** in the Inspector: in the game, an octopus next to that piece can take the pose from its near wheel (Q). The octopus is drawn by the game itself, so this needs Smart Fellas installed too.
+**Octopus poses** of your own: in the **Poses** panel, press **Add: Octopus pose**, click where it goes, and shape it with the dials or by dragging its arms' tips. Then select a piece and tick the pose under **Octopus poses** in the Inspector: in the game, an octopus next to that piece can take the pose from its near wheel (Q). The octopus is drawn by the game itself, so this needs the full game too.
 
 ## Update it
 
