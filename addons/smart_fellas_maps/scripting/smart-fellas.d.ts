@@ -151,9 +151,10 @@ type Tool = "spear" | "net" | "sensor" | "torch";
 
 /**
  * A tool a diver may pick for their tool key as a hunt starts (game.toolPicks): motion sensors,
- * the trap, the hand net or the olfactometer. New in 1.12.0; "olfactometer" new in 1.15.0.
+ * the trap, the hand net, the olfactometer or the adrenaline shot. New in 1.12.0; "olfactometer" new
+ * in 1.15.0; "adrenaline" new in 1.16.0.
  */
-type ToolPick = "sensor" | "trap" | "handNet" | "olfactometer";
+type ToolPick = "sensor" | "trap" | "handNet" | "olfactometer" | "adrenaline";
 
 /**
  * Something a player does that a script may switch off for them alone, with player.allow(): an
@@ -706,10 +707,11 @@ interface Game {
   loadout(team: "diver", ...tools: Tool[]): void;
   /**
    * Which tools divers may pick for their tool key as each hunt starts, from "sensor" (motion
-   * sensors), "trap", "handNet" and "olfactometer" (a pulse that shows where food is), each once,
-   * at least one. A diver whose last pick isn't among them gets the first that is. The picks
+   * sensors), "trap", "handNet", "olfactometer" (a pulse that shows where food is) and "adrenaline"
+   * (a shot that speeds up swimming and reloading for a few seconds), each once, at least one. A diver whose last pick isn't among them gets the first that is. The picks
    * come with "sensor" in game.loadout: a loadout without it has no tool key at all. Until a script
-   * calls it, divers may pick all four. New in 1.12.0; "olfactometer" new in 1.15.0.
+   * calls it, divers may pick all five. New in 1.12.0; "olfactometer" new in 1.15.0;
+   * "adrenaline" new in 1.16.0.
    */
   toolPicks(...picks: ToolPick[]): void;
   /**
