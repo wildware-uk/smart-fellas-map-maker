@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dhlteatueob0u"
-path="res://.godot/imported/algae_red_1.jpg-b223ea27171f1d466447227859bfec9d.ctex"
+uid="uid://c4ppeqvixix7q"
+path="res://.godot/imported/fan_purple_1.png-68d6fe52ff93c03605d508600fc4f76a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://addons/smart_fellas_maps/textures/plants/algae_red_1.jpg"
-dest_files=["res://.godot/imported/algae_red_1.jpg-b223ea27171f1d466447227859bfec9d.ctex"]
+source_file="res://addons/smart_fellas_maps/textures/plants/fan_purple_1.png"
+dest_files=["res://.godot/imported/fan_purple_1.png-68d6fe52ff93c03605d508600fc4f76a.ctex"]
 
 [params]
 
