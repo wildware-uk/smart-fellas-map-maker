@@ -13,7 +13,7 @@ const STRIDE := 8
 ## The panel's groups, in order: a heading, and the starts of the names that belong under it. A name goes
 ## in the first group with a start that fits it.
 const GROUPS := [
-	["Coral", ["prop_branch", "prop_bush", "prop_brain", "table_coral", "foliage_fan"]],
+	["Coral", ["prop_branch", "prop_bush", "prop_brain", "table_coral", "foliage_fan", "prop_elkhorn", "prop_cup", "foliage_whip", "foliage_seapen"]],
 	["Sponges", ["prop_tubes"]],
 	["Anemones", ["foliage_anemone", "foliage_bigwig"]],
 	["Kelp, grass and algae", ["foliage_kelp", "foliage_grass", "foliage_algae"]],
@@ -43,9 +43,11 @@ const PLAIN_NAMES := {
 	"foliage_kelp": "Kelp",
 	"foliage_lantern": "Tall lantern plant",
 	"foliage_mushroom": "Glowing mushrooms",
+	"foliage_seapen": "Sea pen",
 	"foliage_strand": "Glow-worm threads",
 	"foliage_tubeworm": "Tube worms",
 	"foliage_veil": "Hanging veil",
+	"foliage_whip": "Orange whip coral",
 	"foliage_wisp": "Glowing wisps",
 	"landmark_bell_cable": "Dive bell's broken cable",
 	"landmark_buoy": "Buoy",
@@ -63,7 +65,9 @@ const PLAIN_NAMES := {
 	"prop_clam": "Clam",
 	"prop_conch": "Conch",
 	"prop_crate": "Crate",
+	"prop_cup": "Green cup coral",
 	"prop_divebell": "Dead dive bell",
+	"prop_elkhorn": "Golden elkhorn coral",
 	"prop_pebble": "Pebble",
 	"prop_tubes": "Yellow tube sponge",
 	"prop_tubes_blue": "Blue tube sponge",
