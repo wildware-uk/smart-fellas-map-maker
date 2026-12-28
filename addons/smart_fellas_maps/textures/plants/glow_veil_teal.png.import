@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c1pgdd81bgngq"
-path="res://.godot/imported/glow_fan_1.jpg-26666571f7c27c647d582a7c43421347.ctex"
+uid="uid://b0fu2ssph4qee"
+path="res://.godot/imported/glow_veil_teal.png-15e3244771b5a4e54023f79aecf87eff.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://addons/smart_fellas_maps/textures/plants/glow_fan_1.jpg"
-dest_files=["res://.godot/imported/glow_fan_1.jpg-26666571f7c27c647d582a7c43421347.ctex"]
+source_file="res://addons/smart_fellas_maps/textures/plants/glow_veil_teal.png"
+dest_files=["res://.godot/imported/glow_veil_teal.png-15e3244771b5a4e54023f79aecf87eff.ctex"]
 
 [params]
 

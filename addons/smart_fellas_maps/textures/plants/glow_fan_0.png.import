@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://m6k5vbl64g63"
-path="res://.godot/imported/glow_fan_0.jpg-320a63e2375b8eac448b62f95b02c0a6.ctex"
+path="res://.godot/imported/glow_fan_0.png-a8c364a11a1e5ec74967b8f7f089bdb2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://addons/smart_fellas_maps/textures/plants/glow_fan_0.jpg"
-dest_files=["res://.godot/imported/glow_fan_0.jpg-320a63e2375b8eac448b62f95b02c0a6.ctex"]
+source_file="res://addons/smart_fellas_maps/textures/plants/glow_fan_0.png"
+dest_files=["res://.godot/imported/glow_fan_0.png-a8c364a11a1e5ec74967b8f7f089bdb2.ctex"]
 
 [params]
 

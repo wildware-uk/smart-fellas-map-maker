@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c2ikluxsnk0u6"
-path="res://.godot/imported/kelp_green_2.jpg-749b4f8bdb090408f12e53dde465b431.ctex"
+uid="uid://b18lgg4adybgn"
+path="res://.godot/imported/kelp_green_1.png-f522615b077d65f6667c1471a1353c4e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://addons/smart_fellas_maps/textures/plants/kelp_green_2.jpg"
-dest_files=["res://.godot/imported/kelp_green_2.jpg-749b4f8bdb090408f12e53dde465b431.ctex"]
+source_file="res://addons/smart_fellas_maps/textures/plants/kelp_green_1.png"
+dest_files=["res://.godot/imported/kelp_green_1.png-f522615b077d65f6667c1471a1353c4e.ctex"]
 
 [params]
 
