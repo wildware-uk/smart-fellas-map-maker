@@ -497,14 +497,22 @@ static func _flex_of(mesh_name: String) -> float:
 			match parts[1]:
 				"kelp":
 					return 1.0
+				"strand", "veil":
+					return 0.32
+				"mushroom", "bulb", "tubeworm", "globe", "basket":
+					return 0.03
+				"lantern":
+					return 0.13
 				"grass":
 					return 0.18
-				"fan":
+				"fan", "seapen", "peacock":
 					return 0.1
+				"whip":
+					return 0.14
 			return 0.17
 		"prop":
 			match parts[1]:
-				"branch", "bush", "tubes":
+				"branch", "bush", "cup", "ear", "elkhorn", "tubes":
 					return 0.01
 				"brain":
 					return 0.005
