@@ -800,6 +800,24 @@ interface Game {
    */
   finalClock(on: boolean): void;
   /**
+   * Puts the round into sudden death, with no time limit: the clock stands still, "Sudden death"
+   * shows in its place in the final look, and every player gets a banner with a short warning sound.
+   * `line`, up to 80 characters, is your own line on the banner. Calling it as time runs out
+   * (`onTimeUp`) keeps the round going. `false` gives the clock back and lets it run: set the time
+   * with `setTimeLeft`. Only while a round is played; each round starts out of it. End the round
+   * yourself with `endRound` (for game modes).
+   */
+  suddenDeath(on: boolean, line?: string): void;
+  /**
+   * Takes all the octopuses' food off the map but one patch, for the rest of the round. The game
+   * picks a patch with plenty of room, away from every player if it can, and fills it up. What is
+   * eaten there grows back there, stingrays leave it alone, and no other food comes back until the
+   * round is over, wrasses and lobsters included; food your scripts grow later still appears. Players
+   * aren't told which patch it is. Only while a round is played, and once a round: a second call does
+   * nothing (for game modes).
+   */
+  leaveOneFoodPatch(): void;
+  /**
    * Names the live scoreboard's columns, up to 6 of 1 to 16 characters, each once, shown beside each
    * player's name and score during the round and on the results. None hides it (for game modes).
    * Every person is listed; a bot only once the match's scripts give it a score or a cell
